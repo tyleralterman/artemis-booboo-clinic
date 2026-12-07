@@ -23,49 +23,48 @@ RAW_DIR = Path("/tmp/artemis_eleven_raw")
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 RAW_DIR.mkdir(parents=True, exist_ok=True)
 
-# Character voice profiles: (voice_id, stability, ffmpeg_filter)
-# Note: Eleven v3 supports stability values: 0.0 (Creative), 0.5 (Natural), 1.0 (Robust)
-# Using 0.0 (Creative) unlocks maximum theatrical cartoon acting, laughs, giggles & expressive range!
+# Character-accurate voice profiles matched to researched vocal traits
+# (pitch, timbre, accent, age, and speech character of each iconic character!):
 PROFILES = {
     "narrator": (
-        "FGY2WhTYpPnrIDTdsKH5",  # Laura — warm, sunny storybook host
+        "FGY2WhTYpPnrIDTdsKH5",  # Laura — warm, sunny American preschool host
         0.5,
         "loudnorm=I=-15:TP=-1.5:LRA=11",
     ),
     "finn": (
-        "TX3LPaxmHKxFdv7VOQHJ",  # Liam — energetic adventurous youth
+        "SOYHLrjzK2X1ezoPC6cr",  # Harry — energetic, excitable young American (Jeremy Shada: bright brassy adolescent boy)
         0.0,
-        "asetrate=44100*1.12,aresample=44100,atempo=0.91,equalizer=f=3000:width_type=o:width=2:g=1.5,loudnorm=I=-15:TP=-1.5:LRA=11",
+        "asetrate=44100*1.14,aresample=44100,atempo=0.90,equalizer=f=2800:width_type=o:width=2:g=2,loudnorm=I=-15:TP=-1.5:LRA=11",
     ),
     "jake": (
-        "N2lVS1w4EtoT3dr4eOWO",  # Callum — warm gravelly goofy cool-uncle dog
+        "2EiwWnXFnvU5JabPnv8n",  # Clyde — deep, gravelly, warm American baritone (John DiMaggio: loose laid-back cool older brother)
         0.0,
-        "equalizer=f=220:width_type=o:width=1.5:g=2.5,loudnorm=I=-15:TP=-1.5:LRA=11",
+        "asetrate=44100*0.96,aresample=44100,atempo=1.03,equalizer=f=210:width_type=o:width=1.5:g=3,loudnorm=I=-15:TP=-1.5:LRA=11",
     ),
     "pikachu": (
-        "jBpfuIE2acCO8z3wKNLl",  # Gigi — bubbly childish cartoon voice!
+        "jBpfuIE2acCO8z3wKNLl",  # Gigi — childish animated voice + Ikue Otani ultra-high squeaky electric-mouse register!
         0.0,
-        "asetrate=44100*1.16,aresample=44100,atempo=0.88,equalizer=f=3800:width_type=o:width=2:g=2,loudnorm=I=-15:TP=-1.5:LRA=11",
+        "asetrate=44100*1.32,aresample=44100,atempo=0.79,equalizer=f=4500:width_type=o:width=2:g=3,loudnorm=I=-15:TP=-1.5:LRA=11",
     ),
     "elsa": (
-        "XB0fDUnXU5powFXDhCwa",  # Charlotte — silky, playful, regal warmth
+        "XrExE9yKIg1WjnnlVkGX",  # Matilda — General American lush, crisp Broadway clarity (Idina Menzel: warm poised mezzo-soprano)
         0.0,
-        "aecho=0.8:0.88:26:0.12,equalizer=f=4800:width_type=o:width=2:g=2,loudnorm=I=-15:TP=-1.5:LRA=11",
+        "aecho=0.8:0.88:24:0.10,equalizer=f=4500:width_type=o:width=2:g=1.8,loudnorm=I=-15:TP=-1.5:LRA=11",
     ),
     "woody": (
-        "pqHfZKP75CvOlQylNhV4",  # Bill — warm folksy American cowboy charm
+        "iP95p4xoKVk53GoZ742B",  # Chris — warm, casual, expressive mid-range American (Tom Hanks: friendly + reedy panic energy)
         0.0,
-        "equalizer=f=1200:width_type=o:width=1.5:g=1.5,loudnorm=I=-15:TP=-1.5:LRA=11",
+        "asetrate=44100*1.04,aresample=44100,atempo=0.98,equalizer=f=1800:width_type=o:width=1.5:g=2.2,loudnorm=I=-15:TP=-1.5:LRA=11",
     ),
     "buzz": (
-        "nPczCjzI2devNBz1zQrb",  # Brian — booming heroic space-ranger announcer
+        "VR6AewLTigWG4xSOukaG",  # Arnold — crisp, punchy, chest-heavy American hero baritone (Tim Allen: booming sci-fi space commander)
         0.0,
-        "highpass=f=170,lowpass=f=5200,equalizer=f=2000:width_type=o:width=1.5:g=3,aecho=0.8:0.8:12:0.10,loudnorm=I=-15:TP=-1.5:LRA=11",
+        "highpass=f=175,lowpass=f=5400,equalizer=f=2200:width_type=o:width=1.5:g=3.2,aecho=0.8:0.8:11:0.10,loudnorm=I=-15:TP=-1.5:LRA=11",
     ),
     "three": (
-        "Xb7hH8MSUJpSbSDYk0k2",  # Alice — bright theatrical British voice (BBC Numberblocks vibe!)
+        "ThT5KcBeYPX3keUQqHPh",  # Dorothy — young pleasant British RP + Beth Chalmers bright perky childlike theatrical CBeebies lift!
         0.0,
-        "asetrate=44100*1.10,aresample=44100,atempo=0.92,equalizer=f=3200:width_type=o:width=2:g=1.5,loudnorm=I=-15:TP=-1.5:LRA=11",
+        "asetrate=44100*1.16,aresample=44100,atempo=0.88,equalizer=f=3400:width_type=o:width=2:g=2,loudnorm=I=-15:TP=-1.5:LRA=11",
     ),
 }
 
@@ -201,7 +200,10 @@ def gen_one(item):
 def main():
     import sys
     only_filter = sys.argv[1] if len(sys.argv) > 1 else ""
-    items = [(k, v) for k, v in LINES.items() if only_filter in k]
+    if only_filter == "--chars":
+        items = [(k, v) for k, v in LINES.items() if not k.startswith("narrator_")]
+    else:
+        items = [(k, v) for k, v in LINES.items() if only_filter in k]
     t0 = time.time()
     ok = 0
     # 3 concurrent workers keeps ElevenLabs rate limits super happy & fast
