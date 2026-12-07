@@ -81,63 +81,63 @@ LINES = {
     # FINN (Adventure Time) - Bed bouncing -> Knee boo-boo -> wants BLUE
     "finn_intro": ("finn", "[excited] Hey Artemis! Watch me bounce on this bed! Algebraic! Higher! Higher!"),
     "finn_ouch": ("finn", "[gasps] Whoa! Bonk! [sad] Ow, my knee! Artemis, help! I need a BLUE bandaid! Pretty please, BLUE!"),
-    "finn_protest1": ("finn", "[laughs] Ooh, silly Artemis! That one's super pretty! Wait... [whispers] my goofy knee is whispering to me! [giggles] It says, please give me a BLUE bandaid! BLUE please!"),
-    "finn_protest2": ("finn", "[laughs] Whoa-ho-ho! Nice try, Doctor Artemis, you silly goose! My super dramatic little knee only knows how to heal with BLUE! Pretty please, BLUE!"),
-    "finn_protest3": ("finn", "[giggles] Wait a second, Artemis! That color tickles my knee! [laughs] Can we try a sparkly BLUE bandaid instead? Yay!"),
+    "finn_protest1": ("finn", "[gasps] NOOO! I don't want THAT bandaid! [dramatic] I want the BLUE one! BLUE! BLUE! BLUE! Artemis, my knee wants the BLUE ONE!"),
+    "finn_protest2": ("finn", "[whining] Nuh-uh! Not THAT color! I want the BLUE bandaid! [dramatic] Give me the BLUE one, Artemis! BLUE!"),
+    "finn_protest3": ("finn", "[gasps] Aaaah! Wrong bandaid! I don't WANT that one! [dramatic] I ONLY want the BLUE bandaid! BLUE, Artemis, BLUE!"),
     "finn_remind": ("finn", "[playful] Psst, Artemis! My goofy knee is still waiting for a BLUE bandaid!"),
     "finn_heal": ("finn", "[excited] YES! A BLUE bandaid! [laughs] Oh my glob, Artemis, you are the greatest doctor in the Land of Ooo! Mathematical!"),
 
     # JAKE (Adventure Time) - Climbing gym -> Nose boo-boo -> wants YELLOW
     "jake_intro": ("jake", "[playful] Check it out, Artemis! I'm climbing to the top like a stretchy noodle giraffe!"),
     "jake_ouch": ("jake", "[gasps] Whoa-oa-oa! Plop! [sad] Ouch, my snout! Artemis, buddy, I need a YELLOW bandaid! Pretty please, YELLOW!"),
-    "jake_protest1": ("jake", "[laughs] Oh Artemis, you're cracking me up! That's a snazzy color, buddy, but my silly old snout is dreaming of bacon-pancake YELLOW! Can I have a YELLOW one, please?"),
-    "jake_protest2": ("jake", "[chuckles] Whoa-ho, nice one, Doctor Artemis! Look, my goofy nose is doing a wiggly dance because it's waiting for YELLOW! Pretty please, YELLOW!"),
-    "jake_protest3": ("jake", "[laughs] You're a cheeky little doctor, Artemis! I love that color, truly, but my nose is super picky and wants sunny YELLOW! YELLOW, please!"),
+    "jake_protest1": ("jake", "[gasps] NOOO! I don't want that bandaid! [dramatic] I'm flopping on the floor like a pancake! I want the YELLOW ONE! YELLOW! YELLOW!"),
+    "jake_protest2": ("jake", "[whining] Nooo, not that one, Artemis! I don't want THAT color! [dramatic] My nose is throwing a tantrum! I want the YELLOW bandaid! YELLOW!"),
+    "jake_protest3": ("jake", "[dramatic] Nuh-uh! No way! I'm melting into a puddle until I get the YELLOW one! YELLOW bandaid! YELLOW, Artemis!"),
     "jake_remind": ("jake", "[playful] Hey Doctor Artemis! My silly nose is still hoping for a YELLOW bandaid!"),
     "jake_heal": ("jake", "[excited] Aww yeah! YELLOW bandaid! [laughs] Makin' bacon pancakes and fixin' boo-boos! Thank you, Doctor Artemis, you're a legend!"),
 
     # PIKACHU - Bed bouncing -> Cheek/forehead boo-boo -> wants RED
     "pikachu_intro": ("pikachu", "[excited] Pika! Pika! Look Artemis! Boing, boing, boing! [giggles] Pika-WHEEE!"),
     "pikachu_ouch": ("pikachu", "[gasps] Pika-BONK! [sad] Ow-ow-ow! Artemis! Pika boo-boo! I want a RED bandaid! RED like my cheeks, please!"),
-    "pikachu_protest1": ("pikachu", "[giggles] Pika-hehehe! Oh silly Artemis! That color is so cute, pika-pika, but my rosy cheeks want a RED bandaid! Pika-please, RED!"),
-    "pikachu_protest2": ("pikachu", "[giggles] Piii-kaaa! Tickles! Artemis, my silly pika-ears are wiggling for a RED bandaid! RED like my cheeks, please!"),
-    "pikachu_protest3": ("pikachu", "[laughs] Pika-giggle! Almost, Doctor Artemis! Can we try a shiny RED bandaid? Pika-please, RED!"),
+    "pikachu_protest1": ("pikachu", "[gasps] Pika-NOOO! I don't want THAT bandaid! [dramatic] Pika-pika-STOMP! I want the RED one! RED! RED! RED!"),
+    "pikachu_protest2": ("pikachu", "[whining] Piii-kaaa-NOOO! Not that color, Artemis! [dramatic] Pika wants the RED bandaid! RED like my cheeks! RED!"),
+    "pikachu_protest3": ("pikachu", "[dramatic] Nuh-uh! Pika-NO! I don't want that one! I want the RED one, Artemis! Pika-RED! RED!"),
     "pikachu_remind": ("pikachu", "[playful] Pika-pi? Artemis! Can I have a RED bandaid, please?"),
     "pikachu_heal": ("pikachu", "[excited] Pika-PIII! Yay, Artemis! [giggles] A RED bandaid! Pika-pika-happy! Best doctor ever!"),
 
     # ELSA (Frozen) - Climbing gym -> Elbow boo-boo -> wants PINK
     "elsa_intro": ("elsa", "[playful] Behold, Artemis! A majestic royal climb! [chuckles] Though these icy heels are definitely not safety-approved!"),
     "elsa_ouch": ("elsa", "[gasps] Oh dear! Whoa! [sad] Ouch, my royal elbow! Artemis, darling, I simply must have a PINK bandaid! Pretty please, PINK!"),
-    "elsa_protest1": ("elsa", "[laughs] Oh, how charming, Artemis! A lovely color, truly... though my ridiculously fancy royal elbow is hoping for a sparkly PINK bandaid! Pretty please, PINK?"),
-    "elsa_protest2": ("elsa", "[giggles] Oh Artemis, you silly sweetheart! Even an Ice Queen has a secret weakness... my elbow adores PINK! Could we try a PINK bandaid, darling?"),
-    "elsa_protest3": ("elsa", "[laughs] Oopsie-daisy! That one gave my elbow the giggles! Would you be a dear, Doctor Artemis, and bring me a fabulous PINK bandaid?"),
+    "elsa_protest1": ("elsa", "[gasps] NOOO! I don't want THAT bandaid! [dramatic] I don't care if I'm the Ice Queen, I want the PINK one! PINK! PINK! PINK, Artemis!"),
+    "elsa_protest2": ("elsa", "[whining] Nooo, not that color! I want the SPARKLY PINK bandaid! [dramatic] I am NOT letting it go until I get the PINK one!"),
+    "elsa_protest3": ("elsa", "[gasps] Waaah! Wrong color! I don't WANT that one, Artemis! [dramatic] I want the PINK bandaid! Only the PINK one!"),
     "elsa_remind": ("elsa", "[playful] Artemis, sweetie? My royal elbow is patiently waiting for a PINK bandaid!"),
     "elsa_heal": ("elsa", "[excited] Oh! Magnificent! A glorious PINK bandaid! [laughs] Thank you, Doctor Artemis! Now I can truly let it go! Woo-hoo!"),
 
     # WOODY (Toy Story) - Bed bouncing -> Knee boo-boo -> wants GREEN
     "woody_intro": ("woody", "[excited] Yeehaw! Watch this, Artemis! Ride 'em, bouncy mattress! Hold onto your hat!"),
     "woody_ouch": ("woody", "[gasps] Whoa there! Flop! [sad] Ouch, my knee! Partner Artemis, I got a boo-boo and I need a GREEN bandaid, please!"),
-    "woody_protest1": ("woody", "[laughs] Whoa there, silly partner Artemis! That's a mighty fine color, but my goofy cowboy knee is hollerin' for a GREEN bandaid! Pretty please, GREEN!"),
-    "woody_protest2": ("woody", "[laughs] Aw, shucks, Artemis, you made my hat bounce right off from laughing! Could you lasso me a lucky GREEN bandaid, partner?"),
-    "woody_protest3": ("woody", "[chuckles] Yee-hee-hee! Good try, Doctor Artemis! My silly boot-scootin' knee is holdin' out for a GREEN bandaid! GREEN, please, partner!"),
+    "woody_protest1": ("woody", "[gasps] NOOO! My hat popped right off! [dramatic] I don't want THAT bandaid! I want the GREEN one! GREEN! GREEN! GREEN, Artemis!"),
+    "woody_protest2": ("woody", "[whining] Nuh-uh! Not that one! I'm stompin' my cowboy boots! [dramatic] I want the GREEN bandaid! Gimme the GREEN one, Artemis!"),
+    "woody_protest3": ("woody", "[dramatic] Whoa-ho-NOOO! I don't WANT that color! I only want the GREEN bandaid! GREEN, Artemis, GREEN!"),
     "woody_remind": ("woody", "[playful] Howdy, Artemis! Sheriff Woody is still hoping for a GREEN bandaid, partner!"),
     "woody_heal": ("woody", "[excited] Yeehaw! A GREEN bandaid! [laughs] You've got a friend in me, Doctor Artemis! Best fixer in the whole toy box!"),
 
     # BUZZ LIGHTYEAR (Toy Story) - Climbing gym -> Arm boo-boo -> wants PURPLE
     "buzz_intro": ("buzz", "[excited] Space Doctor Artemis! Initiating launch sequence from the Rainbow Climbing Tower! To infinity... and..."),
     "buzz_ouch": ("buzz", "[gasps] Whoa! Gravity is still operational! [sad] Ow, my arm! Artemis, space friend, please deploy a PURPLE bandaid!"),
-    "buzz_protest1": ("buzz", "[laughs] Delightful choice, Space Doctor Artemis! However, my extremely dramatic Space Ranger arm is politely requesting a galactic PURPLE bandaid! PURPLE, please!"),
-    "buzz_protest2": ("buzz", "[chuckles] Ho-ho, silly Artemis! My scanners detect maximum cuteness... and also that my arm really, really wants a PURPLE bandaid! Pretty please, PURPLE!"),
-    "buzz_protest3": ("buzz", "[laughs] Nice try, Captain Artemis! To infinity... and a shiny PURPLE bandaid, please! My space suit will thank you!"),
+    "buzz_protest1": ("buzz", "[gasps] NOOO! Space tantrum activated! [dramatic] I don't want THAT bandaid! I want the PURPLE one! PURPLE! PURPLE! PURPLE!"),
+    "buzz_protest2": ("buzz", "[whining] Nuh-uh! Not that color, Artemis! [dramatic] My jetpack wings are throwing a fit! I want the PURPLE bandaid! PURPLE!"),
+    "buzz_protest3": ("buzz", "[dramatic] Aaaah! Wrong bandaid! I don't WANT that one! To infinity... and the PURPLE bandaid! PURPLE, Artemis!"),
     "buzz_remind": ("buzz", "[playful] Space Doctor Artemis, come in! Still happily awaiting one PURPLE bandaid! Over!"),
     "buzz_heal": ("buzz", "[excited] Mission accomplished! PURPLE bandaid locked in! [laughs] To infinity, and Artemis! You are a certified Space Doctor!"),
 
     # NUMBERBLOCK THREE - Bed bouncing -> Middle block boo-boo -> wants ORANGE
     "three_intro": ("three", "[excited] Look at me, Artemis! Look at me! One, two, THREE giant bounces!"),
     "three_ouch": ("three", "[gasps] Wobbly-wobble! Bonk! [sad] Oh dear, my middle block! Artemis! I need an ORANGE bandaid! One, two, three, ORANGE for me, please!"),
-    "three_protest1": ("three", "[giggles] Oh silly Artemis! One, two, three, that's a lovely color! Wait... my giggly middle block wants an ORANGE bandaid! One, two, three, ORANGE for me, please!"),
-    "three_protest2": ("three", "[laughs] Oopsie-wobble! You made my blocks giggle, Artemis! Count with me: one, two, three... let's try the ORANGE bandaid, please!"),
-    "three_protest3": ("three", "[giggles] Almost, Doctor Artemis! My silly red blocks are doing a tickle dance for an ORANGE bandaid! ORANGE, please!"),
+    "three_protest1": ("three", "[gasps] One, two, three, NOOO! [dramatic] I don't want THAT bandaid! My blocks are wobbling! I want the ORANGE one! ORANGE! ORANGE! ORANGE!"),
+    "three_protest2": ("three", "[whining] Nooo, not that color, Artemis! [dramatic] I'm doing a three-block tantrum! I want the ORANGE bandaid! One, two, three, ORANGE for me!"),
+    "three_protest3": ("three", "[dramatic] Nuh-uh! Wrong color! I don't WANT that one! I want the ORANGE bandaid! ORANGE, Artemis, ORANGE!"),
     "three_remind": ("three", "[playful] One, two, three! Artemis, please give me an ORANGE bandaid!"),
     "three_heal": ("three", "[excited] One! Two! Three! Hooray! An ORANGE bandaid! [laughs] Look at me, Artemis! You are THREE times the best doctor ever! Ta-da!"),
 }
@@ -199,19 +199,22 @@ def gen_one(item):
 
 
 def main():
+    import sys
+    only_filter = sys.argv[1] if len(sys.argv) > 1 else ""
+    items = [(k, v) for k, v in LINES.items() if only_filter in k]
     t0 = time.time()
     ok = 0
     # 3 concurrent workers keeps ElevenLabs rate limits super happy & fast
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
-        futs = [ex.submit(gen_one, item) for item in LINES.items()]
+        futs = [ex.submit(gen_one, item) for item in items]
         for fut in concurrent.futures.as_completed(futs):
             key, nbytes = fut.result()
             ok += 1
-            if ok % 10 == 0 or ok == len(LINES):
-                print(f"Progress: {ok}/{len(LINES)} clips done ({time.time()-t0:.1f}s)")
+            if ok % 7 == 0 or ok == len(items):
+                print(f"Progress: {ok}/{len(items)} clips done ({time.time()-t0:.1f}s)")
 
     total_kb = sum(p.stat().st_size for p in OUT_DIR.glob("*.mp3")) / 1024
-    print(f"ALL {ok}/{len(LINES)} ElevenLabs v3 clips generated in {time.time()-t0:.1f}s! Total size: {total_kb:.1f} KB")
+    print(f"ALL {ok}/{len(items)} ElevenLabs v3 clips generated in {time.time()-t0:.1f}s! Total size: {total_kb:.1f} KB")
 
 
 if __name__ == "__main__":

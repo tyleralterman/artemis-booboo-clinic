@@ -89,7 +89,7 @@ export class SoundEngine {
 
     const p = (async () => {
       try {
-        const res = await fetch(`./audio/${key}.mp3?v=el3`);
+        const res = await fetch(`./audio/${key}.mp3?v=el4`);
         if (!res.ok) return null;
         const arr = await res.arrayBuffer();
         if (!this.ctx) this.unlock();
