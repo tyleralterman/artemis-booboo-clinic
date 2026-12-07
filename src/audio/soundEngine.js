@@ -343,62 +343,42 @@ export class SoundEngine {
     this.unlock();
     const t = this.ctx.currentTime;
 
-    // Goofy cartoon spring-bounce rejection (funny, NOT a harsh error buzzer!)
+    // Warm, giggly, goofy spring-boing-tickle sound (pure comedy, ZERO harsh buzzer!)
     const boing = this.ctx.createOscillator();
     const bg = this.ctx.createGain();
-    boing.type = 'sawtooth';
-    const filter = this.ctx.createBiquadFilter();
-    filter.type = 'lowpass';
-    filter.frequency.value = 1100;
-
-    boing.frequency.setValueAtTime(420, t);
-    boing.frequency.linearRampToValueAtTime(240, t + 0.15);
-    boing.frequency.linearRampToValueAtTime(310, t + 0.25);
-    boing.frequency.linearRampToValueAtTime(165, t + 0.45);
-    bg.gain.setValueAtTime(0.28, t);
-    bg.gain.exponentialRampToValueAtTime(0.001, t + 0.48);
-
-    boing.connect(filter);
-    filter.connect(bg);
+    boing.type = 'sine';
+    boing.frequency.setValueAtTime(340, t);
+    boing.frequency.exponentialRampToValueAtTime(680, t + 0.09);
+    boing.frequency.exponentialRampToValueAtTime(390, t + 0.19);
+    boing.frequency.exponentialRampToValueAtTime(590, t + 0.28);
+    bg.gain.setValueAtTime(0.001, t);
+    bg.gain.linearRampToValueAtTime(0.36, t + 0.02);
+    bg.gain.exponentialRampToValueAtTime(0.001, t + 0.34);
+    boing.connect(bg);
     bg.connect(this.sfxGain);
     boing.start(t);
-    boing.stop(t + 0.5);
+    boing.stop(t + 0.36);
 
-    // Character-specific comic flourish!
+    // Playful bubbly marimba giggle bounce
+    [523.25, 659.25, 587.33].forEach((f, i) => {
+      this._marimbaNote(f, t + 0.04 + i * 0.07, 0.16, 0.25, this.sfxGain);
+    });
+
+    // Character-specific cute comic flourish!
     if (protestStyle === 'electric_puff') {
-      // Cute rapid electric zaps
-      [0, 0.07, 0.14].forEach((offset) => {
-        const z = this.ctx.createOscillator();
-        const zg = this.ctx.createGain();
-        z.type = 'square';
-        z.frequency.setValueAtTime(1400, t + offset);
-        z.frequency.exponentialRampToValueAtTime(520, t + offset + 0.055);
-        zg.gain.setValueAtTime(0.16, t + offset);
-        zg.gain.exponentialRampToValueAtTime(0.001, t + offset + 0.06);
-        z.connect(zg);
-        zg.connect(this.sfxGain);
-        z.start(t + offset);
-        z.stop(t + offset + 0.07);
+      // Cute sparkly electric tickle chirps
+      [0, 0.07, 0.14].forEach((offset, i) => {
+        this._marimbaNote(1100 + i * 180, t + offset, 0.1, 0.22, this.sfxGain);
       });
     } else if (protestStyle === 'royal_snowstorm') {
-      // Sparkling frosty chime cascade
-      [1760, 1568, 1397, 1175].forEach((f, i) => {
-        this._marimbaNote(f, t + i * 0.05, 0.25, 0.28, this.sfxGain);
+      // Sparkling frosty fairy chime cascade
+      [1760, 1568, 1397, 1568].forEach((f, i) => {
+        this._marimbaNote(f, t + i * 0.055, 0.22, 0.25, this.sfxGain);
       });
     } else if (protestStyle === 'red_alert_wings') {
-      // Playful Star Command beep-beep!
-      [0, 0.14].forEach((offset) => {
-        const a = this.ctx.createOscillator();
-        const ag = this.ctx.createGain();
-        a.type = 'triangle';
-        a.frequency.setValueAtTime(880, t + offset);
-        a.frequency.linearRampToValueAtTime(1180, t + offset + 0.1);
-        ag.gain.setValueAtTime(0.24, t + offset);
-        ag.gain.exponentialRampToValueAtTime(0.001, t + offset + 0.11);
-        a.connect(ag);
-        ag.connect(this.sfxGain);
-        a.start(t + offset);
-        a.stop(t + offset + 0.12);
+      // Cheerful playful space boop-boop!
+      [0, 0.12].forEach((offset, i) => {
+        this._marimbaNote(880 + i * 220, t + offset, 0.14, 0.25, this.sfxGain);
       });
     }
   }
