@@ -1,4 +1,8 @@
 import * as THREE from 'three';
+import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import './style.css';
 import { BANDAID_COLORS, CHARACTERS, NARRATOR_LINES, makeBandaidSVG } from './data/characters.js';
 import { SoundEngine } from './audio/soundEngine.js';
@@ -32,13 +36,13 @@ const toggleMusic = document.getElementById('toggle-music');
 const parentCharGrid = document.getElementById('parent-char-grid');
 
 /* =========================================================
-   THREE.JS RENDERER, SCENE, CAMERA & WARM STORYBOOK LIGHTS
+   THREE.JS RENDERER, SCENE, CAMERA & TINYKIN GOLDEN-HOUR LIGHTS
    ========================================================= */
 const scene = new THREE.Scene();
-scene.background = new THREE.Color('#ccefff');
-scene.fog = new THREE.Fog('#dff5ff', 16, 30);
+scene.background = new THREE.Color('#f4c4cb');
+scene.fog = new THREE.Fog('#f7cad0', 17, 32);
 
-const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 60);
+const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 60);
 camera.position.set(0, 3.1, 7.8);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
@@ -47,29 +51,44 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.1;
+renderer.toneMappingExposure = 1.06;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 canvasContainer.appendChild(renderer.domElement);
 
-// Warm sunlit Pixar-toy lighting!
-const hemiLight = new THREE.HemisphereLight('#ffffff', '#ffdcb5', 1.15);
+// Cinema-Grade Post-Processing: Warm Tinykin Subtle Bloom + ACES Output!
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloomPass = new UnrealBloomPass(
+  new THREE.Vector2(window.innerWidth, window.innerHeight),
+  0.22, // subtle dreamy glow on sunbeams, desk lamp bulb & confetti sparkles!
+  0.55,
+  0.86
+);
+composer.addPass(bloomPass);
+composer.addPass(new OutputPass());
+
+// Warm Tinykin Sunset-Sunlit 3-Point Storybook Lighting!
+const hemiLight = new THREE.HemisphereLight('#fff6eb', '#e8a88a', 1.18);
 scene.add(hemiLight);
 
-const sunLight = new THREE.DirectionalLight('#fff7e6', 1.35);
-sunLight.position.set(5.5, 10.5, 6.5);
+// Golden Afternoon Sun slanting from the left nursery window!
+const sunLight = new THREE.DirectionalLight('#ffefd1', 1.48);
+sunLight.position.set(-5.2, 9.8, 6.2);
 sunLight.castShadow = true;
-sunLight.shadow.mapSize.set(1024, 1024);
+sunLight.shadow.mapSize.set(2048, 2048);
 sunLight.shadow.camera.near = 1;
 sunLight.shadow.camera.far = 26;
-sunLight.shadow.camera.left = -8;
-sunLight.shadow.camera.right = 8;
-sunLight.shadow.camera.top = 8;
-sunLight.shadow.camera.bottom = -4;
-sunLight.shadow.bias = -0.0008;
+sunLight.shadow.camera.left = -8.5;
+sunLight.shadow.camera.right = 8.5;
+sunLight.shadow.camera.top = 8.5;
+sunLight.shadow.camera.bottom = -4.5;
+sunLight.shadow.bias = -0.0005;
+sunLight.shadow.radius = 3.2;
 scene.add(sunLight);
 
-const rimLight = new THREE.DirectionalLight('#ff9ee2', 0.45);
-rimLight.position.set(-6, 5, -4);
+// Cool sky-lavender fill rim light from the opposite angle for lush color depth!
+const rimLight = new THREE.DirectionalLight('#b5d4ff', 0.48);
+rimLight.position.set(6.5, 5.5, -3.5);
 scene.add(rimLight);
 
 const playroom = createPlayroom(scene);
@@ -878,7 +897,7 @@ function animate() {
   // Brief celebratory hit-stop on bandaid slap!
   if (state.hitStop > 0) {
     state.hitStop -= rawDt;
-    renderer.render(scene, camera);
+    composer.render();
     return;
   }
 
@@ -1043,13 +1062,14 @@ function animate() {
   }
   camera.lookAt(state.camCurrentLook);
 
-  renderer.render(scene, camera);
+  composer.render();
 }
 
 window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
+  composer.setSize(window.innerWidth, window.innerHeight);
 });
 
 animate();
