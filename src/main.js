@@ -123,8 +123,12 @@ const state = {
   tumbleStart: new THREE.Vector3(),
   tumbleEnd: new THREE.Vector3(0, 0.09, 1.05),
 
-  // Reminder idle timer
+  // Reminder & celebration auto-advance timers
   idleRemindTimer: 0,
+  roundToken: 0,
+  canClickAdvance: false,
+  autoAdvanceTimer: null,
+  fallbackAdvanceTimer: null,
 
   // Smooth camera targets
   camTargetPos: new THREE.Vector3(0, 3.1, 7.8),
@@ -419,15 +423,38 @@ function handleBandaidArrival(flight) {
     playroom.triggerRoomPop();
     sound.playHealFanfare();
 
-    // Speak joyful celebration line thanking Doctor Artemis!
-    showSpeech(ch.name, ch.lines.heal, 'healed', 6800);
+    // Speak joyful celebration line thanking Doctor Artemis, then auto-advance cleanly!
+    const myToken = state.roundToken;
+    state.canClickAdvance = false;
+
+    const scheduleAutoNext = (delayMs) => {
+      clearTimeout(state.autoAdvanceTimer);
+      state.autoAdvanceTimer = setTimeout(() => {
+        if (state.phase === 'CELEBRATE' && state.roundToken === myToken) {
+          sound.playLaunch();
+          startCharacterRound(state.charIndex + 1);
+        }
+      }, delayMs);
+    };
+
+    // Safety fallback so Artemis NEVER gets stuck even if audio is muted/blocked
+    clearTimeout(state.fallbackAdvanceTimer);
+    state.fallbackAdvanceTimer = setTimeout(() => {
+      if (state.phase === 'CELEBRATE' && state.roundToken === myToken) {
+        sound.playLaunch();
+        startCharacterRound(state.charIndex + 1);
+      }
+    }, 9500);
+
     setTimeout(() => {
-      if (state.phase === 'CELEBRATE') {
+      if (state.phase === 'CELEBRATE' && state.roundToken === myToken) {
         sound.playVoice(`${ch.id}_heal`, () => {
-          // If all 7 friends have been healed at least once, play narrator grand cheer!
+          if (state.phase !== 'CELEBRATE' || state.roundToken !== myToken) return;
+          // If all 7 friends have been healed at least once, play narrator grand cheer first!
           if (state.healedSet.size === CHARACTERS.length && state.charIndex === CHARACTERS.length - 1) {
-            showSpeech('Super Doctor Artemis!', NARRATOR_LINES.all_done, 'healed', 6500);
-            sound.playVoice('narrator_all_done');
+            sound.playVoice('narrator_all_done', () => scheduleAutoNext(1400));
+          } else {
+            scheduleAutoNext(1500);
           }
         });
       }
@@ -437,14 +464,15 @@ function handleBandaidArrival(flight) {
     state.camTargetPos.set(0, 2.25, 5.25);
     state.camTargetLook.set(0, 1.45, 0.9);
 
-    // Pop up the giant friendly NEXT FRIEND button after a quick dance beat!
+    // After a 1.6s victory dance beat, allow clicking ANYWHERE (or hovering/clicking the big button) to advance!
     setTimeout(() => {
-      if (state.phase === 'CELEBRATE') {
+      if (state.phase === 'CELEBRATE' && state.roundToken === myToken) {
+        state.canClickAdvance = true;
         const nextChar = CHARACTERS[(state.charIndex + 1) % CHARACTERS.length];
         nextFriendBtn.querySelector('.next-label').textContent = `NEXT: ${nextChar.name.toUpperCase()}!`;
         nextFriendBtn.classList.remove('hidden');
       }
-    }, 1500);
+    }, 1600);
   } else {
     // ==============================================
     // WRONG COLOR -> HILARIOUS OVER-THE-TOP PROTEST!
@@ -474,6 +502,10 @@ function handleBandaidArrival(flight) {
    CHARACTER ROUND ORCHESTRATION (Watch Boo-Boo -> Heal!)
    ========================================================= */
 function startCharacterRound(index, deferIntroVoice = false) {
+  state.roundToken++;
+  state.canClickAdvance = false;
+  clearTimeout(state.autoAdvanceTimer);
+  clearTimeout(state.fallbackAdvanceTimer);
   state.charIndex = ((index % CHARACTERS.length) + CHARACTERS.length) % CHARACTERS.length;
   const ch = CHARACTERS[state.charIndex];
   state.currentChar = ch;
@@ -647,6 +679,21 @@ nextFriendBtn.addEventListener('pointerdown', (e) => {
   startCharacterRound(state.charIndex + 1);
 });
 
+// In Hover-to-Give mode, resting on the Next button briefly also advances!
+let nextHoverTimer = null;
+nextFriendBtn.addEventListener('pointerenter', () => {
+  if (state.phase !== 'CELEBRATE' || !state.dwellMode) return;
+  clearTimeout(nextHoverTimer);
+  const tok = state.roundToken;
+  nextHoverTimer = setTimeout(() => {
+    if (state.phase === 'CELEBRATE' && state.roundToken === tok) {
+      sound.playLaunch();
+      startCharacterRound(state.charIndex + 1);
+    }
+  }, 700);
+});
+nextFriendBtn.addEventListener('pointerleave', () => clearTimeout(nextHoverTimer));
+
 // Canvas pointer down: Zero dead zones! Every click does something joyful!
 renderer.domElement.addEventListener('pointerdown', (e) => {
   if (state.phase === 'TITLE') {
@@ -654,6 +701,18 @@ renderer.domElement.addEventListener('pointerdown', (e) => {
     return;
   }
   sound.unlock();
+
+  // During CELEBRATE (after quick victory dance beat), clicking ANYWHERE advances to the next friend!
+  if (state.phase === 'CELEBRATE') {
+    if (state.canClickAdvance) {
+      sound.playLaunch();
+      startCharacterRound(state.charIndex + 1);
+    } else if (state.currentRig) {
+      state.currentRig.triggerSquash(-0.42);
+      sound.playGiggleSquish();
+    }
+    return;
+  }
 
   // Boost bounce or climb during ACTION!
   if (state.phase === 'ACTION') {
