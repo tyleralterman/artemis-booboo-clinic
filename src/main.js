@@ -126,6 +126,7 @@ const state = {
   // Reminder & celebration auto-advance timers
   idleRemindTimer: 0,
   roundToken: 0,
+  introFinished: false,
   canClickAdvance: false,
   autoAdvanceTimer: null,
   fallbackAdvanceTimer: null,
@@ -429,22 +430,33 @@ function handleBandaidArrival(flight) {
 
     const scheduleAutoNext = (delayMs) => {
       clearTimeout(state.autoAdvanceTimer);
+      clearTimeout(state.fallbackAdvanceTimer);
       state.autoAdvanceTimer = setTimeout(() => {
         if (state.phase === 'CELEBRATE' && state.roundToken === myToken) {
+          if (sound.isSpeaking) {
+            scheduleAutoNext(1000);
+            return;
+          }
           sound.playLaunch();
           startCharacterRound(state.charIndex + 1);
         }
       }, delayMs);
     };
 
-    // Safety fallback so Artemis NEVER gets stuck even if audio is muted/blocked
+    // Safety fallback so Artemis NEVER gets stuck, while NEVER cutting off an active voice!
     clearTimeout(state.fallbackAdvanceTimer);
-    state.fallbackAdvanceTimer = setTimeout(() => {
-      if (state.phase === 'CELEBRATE' && state.roundToken === myToken) {
-        sound.playLaunch();
-        startCharacterRound(state.charIndex + 1);
+    let fallbackChecks = 0;
+    const checkFallback = () => {
+      if (state.phase !== 'CELEBRATE' || state.roundToken !== myToken) return;
+      fallbackChecks++;
+      if (sound.isSpeaking && fallbackChecks < 8) {
+        state.fallbackAdvanceTimer = setTimeout(checkFallback, 1500);
+        return;
       }
-    }, 9500);
+      sound.playLaunch();
+      startCharacterRound(state.charIndex + 1);
+    };
+    state.fallbackAdvanceTimer = setTimeout(checkFallback, 11000);
 
     setTimeout(() => {
       if (state.phase === 'CELEBRATE' && state.roundToken === myToken) {
@@ -503,6 +515,8 @@ function handleBandaidArrival(flight) {
    ========================================================= */
 function startCharacterRound(index, deferIntroVoice = false) {
   state.roundToken++;
+  const myToken = state.roundToken;
+  state.introFinished = false;
   state.canClickAdvance = false;
   clearTimeout(state.autoAdvanceTimer);
   clearTimeout(state.fallbackAdvanceTimer);
@@ -576,13 +590,17 @@ function startCharacterRound(index, deferIntroVoice = false) {
   }
 
   if (!deferIntroVoice) {
-    showSpeech(ch.name, ch.lines.intro, 'normal', 4800);
-    sound.playVoice(`${ch.id}_intro`);
+    sound.playVoice(`${ch.id}_intro`, () => {
+      if (state.roundToken === myToken) {
+        state.introFinished = true;
+      }
+    });
   }
 }
 
 function doBedBounceImpulse(power = 1.0) {
-  state.bounceVel = 6.2 + state.actionStep * 1.45 * power;
+  const stepBoost = Math.min(state.actionStep, 3);
+  state.bounceVel = 6.2 + stepBoost * 1.35 * power;
   playroom.triggerBedBounce(0.9 + state.actionStep * 0.2);
   sound.playBoing(state.actionStep);
   if (state.currentRig) {
@@ -654,11 +672,12 @@ function startGameFromTitle() {
 
   // Start Finn bouncing immediately while narrator welcomes Artemis warmly!
   startCharacterRound(0, true);
-  showSpeech("Artemis's Boo-Boo Clinic", NARRATOR_LINES.welcome, 'healed', 5000);
+  const firstToken = state.roundToken;
   sound.playVoice('narrator_welcome', () => {
-    if (state.phase === 'ACTION' && state.currentChar?.id === 'finn') {
-      showSpeech(state.currentChar.name, state.currentChar.lines.intro, 'normal', 4500);
-      sound.playVoice('finn_intro');
+    if (state.phase === 'ACTION' && state.roundToken === firstToken && state.currentChar?.id === 'finn') {
+      sound.playVoice('finn_intro', () => {
+        if (state.roundToken === firstToken) state.introFinished = true;
+      });
     }
   });
 }
@@ -1038,7 +1057,8 @@ function animate() {
         if (state.bounceY <= 0) {
           state.bounceY = 0;
           state.actionStep++;
-          if (state.actionStep >= 3) {
+          // Wait for character's intro line to finish so automatic tumble NEVER cuts off their dialogue!
+          if (state.actionStep >= 3 && (state.introFinished || state.actionTimer > 11.5)) {
             triggerBigTumble();
           } else {
             doBedBounceImpulse(1.0);
@@ -1067,7 +1087,8 @@ function animate() {
         rig.root.rotation.z = prog > 0.78 ? Math.sin(elapsed * 16) * 0.24 : 0;
         rig.animate(dt, elapsed, voiceAmp, 0, 0.1, 'climb');
 
-        if (prog >= 1 && state.actionTimer > 2.3) {
+        // Wobble comically at the top until their intro sentence finishes, THEN tumble!
+        if (prog >= 1 && state.actionTimer > 2.3 && (state.introFinished || state.actionTimer > 11.5)) {
           triggerBigTumble();
         }
       }

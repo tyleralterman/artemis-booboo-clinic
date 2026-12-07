@@ -128,6 +128,7 @@ export class SoundEngine {
   }
 
   stopVoice() {
+    this.voiceRequestId = (this.voiceRequestId || 0) + 1;
     if (this.currentVoiceSource) {
       try {
         this.currentVoiceSource.onended = null;
@@ -145,9 +146,14 @@ export class SoundEngine {
   async playVoice(key, onEnded = null) {
     this.unlock();
     this.stopVoice();
+    const myReq = this.voiceRequestId;
+    this.isSpeaking = true;
 
     const buf = await this.loadClip(key);
+    // If another voice or stopVoice() happened while loading, abort cleanly!
+    if (myReq !== this.voiceRequestId) return;
     if (!buf || !this.ctx) {
+      this.isSpeaking = false;
       if (onEnded) onEnded();
       return;
     }
@@ -165,7 +171,7 @@ export class SoundEngine {
     this.currentVoiceDoneCallback = onEnded;
 
     src.onended = () => {
-      if (this.currentVoiceSource === src) {
+      if (this.currentVoiceSource === src && myReq === this.voiceRequestId) {
         this.currentVoiceSource = null;
         this.isSpeaking = false;
         if (this.musicGain && this.ctx && this.musicEnabled) {
